@@ -1,0 +1,14 @@
+{
+    "name": "_Project.Infrastructure",
+    "rootNamespace": "_Project.Infrastructure",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

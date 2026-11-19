@@ -1,0 +1,17 @@
+{
+    "name": "_Project.Runtime",
+    "rootNamespace": "",
+    "references": [
+        "GUID:a3592a4ff2f7f26438d670f6a427d8de",
+        "GUID:e83e00b389a61db4f9da389408d5788f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
