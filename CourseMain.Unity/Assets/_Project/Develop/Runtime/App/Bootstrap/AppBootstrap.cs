@@ -19,6 +19,8 @@ namespace _Project.Develop.Runtime.App.Bootstrap
         {
             SetupApp();
 
+            Debug.Log("boot successfully");
+
             _navigator.LoadMainMenu();
         }
 
