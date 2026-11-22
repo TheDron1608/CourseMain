@@ -7,6 +7,7 @@ namespace Demos.ScopeStacking
     {
         protected override void Configure(IContainerBuilder builder)
         {
+            builder.Register<ScopeObject>(Lifetime.Scoped);
             builder.RegisterEntryPoint<ScopeObjectReporter>(Lifetime.Singleton).WithParameter("AdditiveScene");
         }
     }

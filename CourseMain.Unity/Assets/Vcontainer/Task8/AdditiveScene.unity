@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Demos.ScopeStacking.AdditiveScope
   parentReference:
-    TypeName: Demos.ScopeStacking.PrimScope
+    TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
 --- !u!4 &1912302943
