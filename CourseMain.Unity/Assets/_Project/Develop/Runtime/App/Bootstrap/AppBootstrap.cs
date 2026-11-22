@@ -1,17 +1,25 @@
-﻿using UnityEngine;
+﻿using _Project.Develop.Runtime.App.Navigation;
+using UnityEngine;
 using VContainer.Unity;
 
-namespace Assets._Project.Develop.Runtime.App.Bootstrap
+namespace _Project.Develop.Runtime.App.Bootstrap
 {
-    internal sealed class AppBootstrap : IStartable
+    public sealed class AppBootstrap : IStartable
     {
         const int TARGET_FREAMERATE = 60;
+
+        private GameNavigator _navigator;
+
+        public AppBootstrap(GameNavigator navigator)
+        {
+            _navigator = navigator;
+        }
 
         public void Start()
         {
             SetupApp();
 
-            Debug.Log("Game boot success");
+            _navigator.LoadMainMenu();
         }
 
         private void SetupApp()

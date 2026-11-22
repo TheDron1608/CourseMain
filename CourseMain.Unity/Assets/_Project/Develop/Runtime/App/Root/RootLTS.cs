@@ -1,13 +1,16 @@
-﻿using VContainer;
+﻿using _Project.Develop.Runtime.App.Navigation;
+using _Project.Develop.Runtime.Infrastructure.SceneManagement;
+using VContainer;
 using VContainer.Unity;
 
-namespace Assets._Project.Develop.Runtime.App.Root
+namespace _Project.Develop.Runtime.App.Root
 {
-    internal class RootLTS : LifetimeScope
+    public class RootLTS : LifetimeScope
     {
         protected override void Configure(IContainerBuilder builder)
         {
-            
+            builder.Register<ISceneLoading, BuiltInSceneLoading>(Lifetime.Singleton);
+            builder.Register<GameNavigator>(Lifetime.Singleton);
         }
     }
 }

@@ -1,9 +1,15 @@
-﻿using VContainer.Unity;
+﻿using Assets._Project.Develop.Runtime.App.MainMenu;
+using VContainer;
+using VContainer.Unity;
 
-namespace Assets._Project.Develop.Runtime.App.MainMenu
+namespace _Project.Develop.Runtime.App.MainMenu
 {
-    internal sealed class MainMenuLTS : LifetimeScope
+    public sealed class MainMenuLTS : LifetimeScope
     {
-
+        protected override void Configure(IContainerBuilder builder)
+        {
+            builder.RegisterEntryPoint<MainMenuBootstrap>();
+            builder.RegisterEntryPoint<MainMenuDebugInput>();
+        }
     }
 }
