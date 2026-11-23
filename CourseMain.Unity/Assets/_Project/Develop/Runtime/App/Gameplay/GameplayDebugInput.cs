@@ -15,7 +15,9 @@ namespace _Project.Develop.Runtime.App.Gameplay
 
         public void Tick()
         {
-            if (Keyboard.current?.escapeKey.wasPressedThisFrame ?? false)
+            if (Keyboard.current == null) return;
+
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 _navigator.LoadMainMenu();
             }

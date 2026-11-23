@@ -1,4 +1,5 @@
-﻿using _Project.Develop.Runtime.App.Navigation;
+﻿using _Project.Develop.Runtime.App.Meta.Economy;
+using _Project.Develop.Runtime.App.Navigation;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 using System.Collections.Generic;
@@ -11,6 +12,7 @@ namespace _Project.Develop.Runtime.App.Root
     {
         protected override void Configure(IContainerBuilder builder)
         {
+            //Scene management
             builder.Register<ISceneLoading, BuiltInSceneLoading>(Lifetime.Singleton);
             builder.Register<GameNavigator>(Lifetime.Singleton);
             builder.Register<ConfigProvider>(Lifetime.Singleton)
@@ -18,6 +20,9 @@ namespace _Project.Develop.Runtime.App.Root
                 {
                     new ResourceConfigLoader(typeof(GameNavtigationConfig), "Configs/GameNavigationConfig")
                 });
+
+            //meta
+            builder.Register<WalletManager>(Lifetime.Singleton);
         }
     }
 }
