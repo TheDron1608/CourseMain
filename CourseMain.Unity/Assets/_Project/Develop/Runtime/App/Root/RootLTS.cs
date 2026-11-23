@@ -1,4 +1,5 @@
 ﻿using _Project.Develop.Runtime.App.Meta.Economy;
+using _Project.Develop.Runtime.App.Meta.Progress;
 using _Project.Develop.Runtime.App.Navigation;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
@@ -23,6 +24,7 @@ namespace _Project.Develop.Runtime.App.Root
 
             //meta
             builder.Register<WalletManager>(Lifetime.Singleton);
+            builder.Register<LevelProgressManager>(Lifetime.Singleton);
         }
     }
 }
