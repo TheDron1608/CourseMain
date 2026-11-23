@@ -1,6 +1,7 @@
 ﻿using _Project.Develop.Runtime.App.Meta.Economy;
 using _Project.Develop.Runtime.App.Meta.Progress;
 using _Project.Develop.Runtime.App.Navigation;
+using _Project.Develop.Runtime.Infrastructure.ApplicationStatus;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 using System.Collections.Generic;
@@ -13,7 +14,7 @@ namespace _Project.Develop.Runtime.App.Root
     {
         protected override void Configure(IContainerBuilder builder)
         {
-            //Scene management
+            //scene management
             builder.Register<ISceneLoading, BuiltInSceneLoading>(Lifetime.Singleton);
             builder.Register<GameNavigator>(Lifetime.Singleton);
             builder.Register<ConfigProvider>(Lifetime.Singleton)
@@ -25,6 +26,11 @@ namespace _Project.Develop.Runtime.App.Root
             //meta
             builder.Register<WalletManager>(Lifetime.Singleton);
             builder.Register<LevelProgressManager>(Lifetime.Singleton);
+            
+            //application status
+            builder.RegisterComponentOnNewGameObject<ApplicationStatusNotifier>(Lifetime.Singleton)
+                .DontDestroyOnLoad()
+                .As<IApplicationStatusNotifier>();
         }
     }
 }
