@@ -1,20 +1,30 @@
-﻿using _Project.Develop.Runtime.Infrastructure.SceneManagement;
+﻿using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
+using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 
 namespace _Project.Develop.Runtime.App.Navigation
 {
     public sealed class GameNavigator
     {
-        const string GAMEPLAY_SCENE = "Gameplay";
-        const string MAIN_MENU_SCENE = "MainMenu";
-
         private ISceneLoading _sceneLoading;
+        private ConfigProvider _config;
+        private GameNavtigationConfig _navConfig;
 
-        public GameNavigator(ISceneLoading sceneLoading)
+        public GameNavigator(ISceneLoading sceneLoading, ConfigProvider config)
         {
             _sceneLoading = sceneLoading;
+            _config = config;
         }
 
-        public void LoadGameplay() => _sceneLoading.Load(GAMEPLAY_SCENE);
-        public void LoadMainMenu() => _sceneLoading.Load(MAIN_MENU_SCENE);
+        private GameNavtigationConfig NavConfig
+        {
+            get
+            {
+                if (_navConfig == null) _navConfig = _config.GetConfig<GameNavtigationConfig>();
+                return _navConfig;
+            }
+        }
+
+        public void LoadGameplay() => _sceneLoading.Load(NavConfig.GameplaySceneName);
+        public void LoadMainMenu() => _sceneLoading.Load(NavConfig.MainMenuSceneName);
     }
 }
