@@ -148,6 +148,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c38c9e9dd3f364a801da67956ac180, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UniTaskTest
+  _loadObjs:
+  - _loadTime: 1
+    _name: Obj1S
+  - _loadTime: 2
+    _name: Obj2S
+  - _loadTime: 5
+    _name: Obj5S
 --- !u!4 &675599869
 Transform:
   m_ObjectHideFlags: 0
