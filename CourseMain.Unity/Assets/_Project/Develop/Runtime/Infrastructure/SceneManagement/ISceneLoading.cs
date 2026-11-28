@@ -1,7 +1,11 @@
-﻿namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
+﻿using Cysharp.Threading.Tasks;
+using System;
+using System.Threading;
+
+namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
 {
     public interface ISceneLoading
     {
-        public void Load(string sceneName);
+        public UniTask LoadAsync(string sceneName, CancellationToken cancelToken, IProgress<float> progress = default);
     }
 }

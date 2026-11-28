@@ -1,5 +1,7 @@
 ﻿using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 namespace _Project.Develop.Runtime.App.Navigation
 {
@@ -24,7 +26,12 @@ namespace _Project.Develop.Runtime.App.Navigation
             }
         }
 
-        public void LoadGameplay() => _sceneLoading.Load(NavConfig.GameplaySceneName);
-        public void LoadMainMenu() => _sceneLoading.Load(NavConfig.MainMenuSceneName);
+        public void LoadGameplay() => ChangeScene(NavConfig.GameplaySceneName);
+        public void LoadMainMenu() => ChangeScene(NavConfig.MainMenuSceneName);
+
+        private void ChangeScene(string name)
+        {
+            _sceneLoading.LoadAsync(name, Application.exitCancellationToken).Forget();
+        }
     }
 }
