@@ -1,5 +1,8 @@
+using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
 
 namespace _Project.Develop.Runtime.Infrastructure.ConfigLoading
 {
@@ -11,17 +14,13 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigLoading
         public ConfigProvider(IEnumerable<IConfigLoader> loaders)
         {
             _loaders = loaders;
-            Load();
         }
 
-        public void Load()
+        public async UniTask LoadAsync(CancellationToken cancelToken)
         {
             _configs.Clear();
 
-            foreach (var loader in _loaders)
-            {
-                loader.Load(AddConfig);
-            }
+            await UniTask.WhenAll(_loaders.Select(e => e.LoadAsync(AddConfig, cancelToken)));
         }
 
         private void AddConfig(Type t, object config)
@@ -40,8 +39,13 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigLoading
             }
             else
             {
-                throw new KeyNotFoundException("not found key for config of type: " + typeof(T).ToString());
+                throw new KeyNotFoundException($"not found key or not finished loading of config of type: {typeof(T).ToString()}");
             }
+        }
+
+        public float GetTotalLoadProgress()
+        {
+            return _loaders.Average(e => e.GetLoadProgress());
         }
     }
 }
