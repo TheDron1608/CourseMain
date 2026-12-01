@@ -1,6 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using VContainer;
 using VContainer.Unity;
@@ -16,12 +17,13 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
             _extraArgs?.Dispose();
         }
 
-        public async UniTask LoadAsync(string sceneName, CancellationToken cancelToken, Action<IContainerBuilder> extraArgs = null, IProgress<float> progress = null)
+        public async UniTask<Scene> LoadAsync(string sceneName, CancellationToken cancelToken, Action<IContainerBuilder> extraArgs = null, IProgress<float> progress = null)
         {
             if (extraArgs == null)
             {
-                await SceneManager.LoadSceneAsync(sceneName)
+                await SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive)
                     .ToUniTask(progress: progress, cancellationToken: cancelToken);
+                return SceneManager.GetSceneByName(sceneName);
             }
             else
             {
@@ -30,8 +32,9 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
 
                 try
                 {
-                    await SceneManager.LoadSceneAsync(sceneName)
+                    await SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive)
                         .ToUniTask(progress: progress, cancellationToken: cancelToken);
+                    return SceneManager.GetSceneByName(sceneName);
                 }
                 finally
                 {
@@ -39,6 +42,11 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
                     _extraArgs = null;
                 }
             }
+        }
+
+        public async UniTask UnloadSceneAsync(string sceneName)
+        {
+            await SceneManager.UnloadSceneAsync(sceneName).ToUniTask(cancellationToken: Application.exitCancellationToken);
         }
     }
 }

@@ -9,13 +9,13 @@ namespace _Project.Develop.Runtime.App.Navigation
 {
     public sealed class GameNavigator
     {
-        private ISceneLoading _sceneLoading;
+        private SceneService _sceneService;
         private ConfigProvider _config;
         private GameNavtigationConfig _navConfig;
 
-        public GameNavigator(ISceneLoading sceneLoading, ConfigProvider config)
+        public GameNavigator(SceneService sceneService, ConfigProvider config)
         {
-            _sceneLoading = sceneLoading;
+            _sceneService = sceneService;
             _config = config;
         }
 
@@ -33,12 +33,12 @@ namespace _Project.Develop.Runtime.App.Navigation
 
         private void ChangeScene(string name)
         {
-            _sceneLoading.LoadAsync(name, Application.exitCancellationToken).Forget();
+            _sceneService.ChangeMainSceneAsync(name, Application.exitCancellationToken).Forget();
         }
 
         private void ChangeScene<T>(string name, T extraArgs) where T : ISceneArgs
         {
-            _sceneLoading.LoadAsync(name, Application.exitCancellationToken, e => e.RegisterInstance(extraArgs)).Forget();
+            _sceneService.ChangeMainSceneAsync(name, Application.exitCancellationToken, e => e.RegisterInstance(extraArgs)).Forget();
         }
     }
 }

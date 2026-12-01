@@ -22,6 +22,7 @@ namespace _Project.Develop.Runtime.App.Root
                 {
                     new ResourceConfigLoader(typeof(GameNavtigationConfig), "Configs/GameNavigationConfig")
                 });
+            builder.Register<SceneService>(Lifetime.Singleton);
 
             //meta
             builder.Register<WalletManager>(Lifetime.Singleton);

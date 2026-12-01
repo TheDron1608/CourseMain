@@ -8,7 +8,7 @@ using VContainer.Unity;
 
 namespace _Project.Develop.Runtime.App.Bootstrap
 {
-    public sealed class AppBootstrap : IAsyncStartable, ITickable
+    public sealed class AppBootstrap : IAsyncStartable
     {
         const int TARGET_FREAMERATE = 60;
 
@@ -36,11 +36,6 @@ namespace _Project.Develop.Runtime.App.Bootstrap
             Debug.Log("boot successfully");
 
             _navigator.LoadMainMenu();
-        }
-
-        public void Tick()
-        {
-            Debug.Log((_config.GetTotalLoadProgress() * 100f).ToString("0") + '%');
         }
 
         private void SetupApp()
