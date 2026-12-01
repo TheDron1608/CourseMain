@@ -4,6 +4,7 @@ using _Project.Develop.Runtime.App.Navigation;
 using _Project.Develop.Runtime.Infrastructure.ApplicationStatus;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
+using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using System.Collections.Generic;
 using VContainer;
 using VContainer.Unity;
@@ -23,6 +24,7 @@ namespace _Project.Develop.Runtime.App.Root
                     new ResourceConfigLoader(typeof(GameNavtigationConfig), "Configs/GameNavigationConfig")
                 });
             builder.Register<SceneService>(Lifetime.Singleton);
+            builder.Register<SceneTransitionService>(Lifetime.Singleton);
 
             //meta
             builder.Register<WalletManager>(Lifetime.Singleton);

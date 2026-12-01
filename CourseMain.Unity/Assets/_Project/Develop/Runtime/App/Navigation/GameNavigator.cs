@@ -1,6 +1,7 @@
 ﻿using _Project.Develop.Runtime.App.Gameplay;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
+using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using VContainer;
@@ -9,13 +10,13 @@ namespace _Project.Develop.Runtime.App.Navigation
 {
     public sealed class GameNavigator
     {
-        private SceneService _sceneService;
+        private SceneTransitionService _sceneTransitionService;
         private ConfigProvider _config;
         private GameNavtigationConfig _navConfig;
 
-        public GameNavigator(SceneService sceneService, ConfigProvider config)
+        public GameNavigator(SceneTransitionService sceneTransitionService, ConfigProvider config)
         {
-            _sceneService = sceneService;
+            _sceneTransitionService = sceneTransitionService;
             _config = config;
         }
 
@@ -33,12 +34,12 @@ namespace _Project.Develop.Runtime.App.Navigation
 
         private void ChangeScene(string name)
         {
-            _sceneService.ChangeMainSceneAsync(name, Application.exitCancellationToken).Forget();
+            _sceneTransitionService.ChangeMainSceneAsync(name, Application.exitCancellationToken).Forget();
         }
 
         private void ChangeScene<T>(string name, T extraArgs) where T : ISceneArgs
         {
-            _sceneService.ChangeMainSceneAsync(name, Application.exitCancellationToken, e => e.RegisterInstance(extraArgs)).Forget();
+            _sceneTransitionService.ChangeMainSceneAsync(name, Application.exitCancellationToken, e => e.RegisterInstance(extraArgs)).Forget();
         }
     }
 }

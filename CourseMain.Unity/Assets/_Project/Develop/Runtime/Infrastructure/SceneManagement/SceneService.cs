@@ -20,13 +20,14 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
 
         public async UniTask<Scene> ChangeMainSceneAsync(string sceneName, CancellationToken cancelToken, Action<VContainer.IContainerBuilder> extraArgs = null, IProgress<float> progress = null)
         {
-            await _sceneLoader.LoadAsync(sceneName, cancelToken, extraArgs, progress);
+            _loadedScenes.Clear();
             await UniTask.WhenAll(_loadedScenes.Select(e => _sceneLoader.UnloadSceneAsync(e.name)));
 
-            Scene mainScene = SceneManager.GetSceneByName(sceneName);
-            _loadedScenes.Clear();
-            _loadedScenes.Add(mainScene);
+            cancelToken.ThrowIfCancellationRequested();
 
+            await _sceneLoader.LoadAsync(sceneName, cancelToken, extraArgs, progress);
+            Scene mainScene = SceneManager.GetSceneByName(sceneName);
+            _loadedScenes.Add(mainScene);
             return mainScene;
         }
     }
