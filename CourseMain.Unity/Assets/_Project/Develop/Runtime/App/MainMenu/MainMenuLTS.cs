@@ -1,4 +1,5 @@
-﻿using Assets._Project.Develop.Runtime.App.MainMenu;
+﻿using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
+using Assets._Project.Develop.Runtime.App.MainMenu;
 using VContainer;
 using VContainer.Unity;
 
@@ -8,7 +9,7 @@ namespace _Project.Develop.Runtime.App.MainMenu
     {
         protected override void Configure(IContainerBuilder builder)
         {
-            builder.RegisterEntryPoint<MainMenuBootstrap>();
+            builder.Register<ISceneBootstrap, MainMenuBootstrap>(Lifetime.Singleton);
             builder.RegisterEntryPoint<MainMenuDebugInput>();
         }
     }

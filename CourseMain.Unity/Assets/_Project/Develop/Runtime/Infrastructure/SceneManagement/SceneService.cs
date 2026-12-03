@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
@@ -20,12 +21,12 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
 
         public async UniTask<Scene> ChangeMainSceneAsync(string sceneName, CancellationToken cancelToken, Action<VContainer.IContainerBuilder> extraArgs = null, IProgress<float> progress = null)
         {
-            _loadedScenes.Clear();
-            await UniTask.WhenAll(_loadedScenes.Select(e => _sceneLoader.UnloadSceneAsync(e.name)));
-
+            await _sceneLoader.LoadAsync(sceneName, cancelToken, extraArgs, progress);
             cancelToken.ThrowIfCancellationRequested();
 
-            await _sceneLoader.LoadAsync(sceneName, cancelToken, extraArgs, progress);
+            await UniTask.WhenAll(_loadedScenes.Select(e => _sceneLoader.UnloadSceneAsync(e.name)));
+            _loadedScenes.Clear();
+
             Scene mainScene = SceneManager.GetSceneByName(sceneName);
             _loadedScenes.Add(mainScene);
             return mainScene;

@@ -1,4 +1,5 @@
-﻿using VContainer;
+﻿using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
+using VContainer;
 using VContainer.Unity;
 
 namespace _Project.Develop.Runtime.App.Gameplay
@@ -7,7 +8,7 @@ namespace _Project.Develop.Runtime.App.Gameplay
     {
         protected override void Configure(IContainerBuilder builder)
         {
-            builder.RegisterEntryPoint<GameplayBootstrap>();
+            builder.Register<ISceneBootstrap, GameplayBootstrap>(Lifetime.Singleton);
             builder.RegisterEntryPoint<GameplayDebugInput>();
         }
     }
