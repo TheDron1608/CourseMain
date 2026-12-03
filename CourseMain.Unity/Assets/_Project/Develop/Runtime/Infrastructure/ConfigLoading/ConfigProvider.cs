@@ -16,11 +16,16 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigLoading
             _loaders = loaders;
         }
 
-        public async UniTask LoadAsync(CancellationToken cancelToken)
+        public async UniTask LoadAsync(CancellationToken cancelToken, IProgress<float> progress = null)
         {
             _configs.Clear();
 
-            await UniTask.WhenAll(_loaders.Select(e => e.LoadAsync(AddConfig, cancelToken)));
+            for (int i = 0; i < _loaders.Count(); i++)
+            {
+                await _loaders.ElementAt(i).LoadAsync(AddConfig, cancelToken);
+                progress?.Report((float)i / _loaders.Count());
+                cancelToken.ThrowIfCancellationRequested();
+            }
         }
 
         private void AddConfig(Type t, object config)
@@ -41,11 +46,6 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigLoading
             {
                 throw new KeyNotFoundException($"not found key or not finished loading of config of type: {typeof(T).ToString()}");
             }
-        }
-
-        public float GetTotalLoadProgress()
-        {
-            return _loaders.Average(e => e.GetLoadProgress());
         }
     }
 }

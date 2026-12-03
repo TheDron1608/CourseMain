@@ -2,13 +2,14 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
 {
     public class SceneService
     {
+        const string EMPTY_SCENE_NAME = "Empty";
+
         private ISceneLoading _sceneLoader;
         private List<Scene> _loadedScenes = new();
 
@@ -21,11 +22,15 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
 
         public async UniTask<Scene> ChangeMainSceneAsync(string sceneName, CancellationToken cancelToken, Action<VContainer.IContainerBuilder> extraArgs = null, IProgress<float> progress = null)
         {
-            await _sceneLoader.LoadAsync(sceneName, cancelToken, extraArgs, progress);
+            await _sceneLoader.LoadAsync(EMPTY_SCENE_NAME, cancelToken, extraArgs);
             cancelToken.ThrowIfCancellationRequested();
 
-            await UniTask.WhenAll(_loadedScenes.Select(e => _sceneLoader.UnloadSceneAsync(e.name)));
+            foreach (Scene scene in _loadedScenes) await _sceneLoader.UnloadSceneAsync(scene.name);
             _loadedScenes.Clear();
+            cancelToken.ThrowIfCancellationRequested();
+
+            await _sceneLoader.LoadAsync(sceneName, cancelToken, extraArgs, progress);
+            await _sceneLoader.UnloadSceneAsync(EMPTY_SCENE_NAME);
 
             Scene mainScene = SceneManager.GetSceneByName(sceneName);
             _loadedScenes.Add(mainScene);

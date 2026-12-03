@@ -37,13 +37,14 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneTransitions
                     ?? throw new InvalidOperationException("not found life time scope or scene bootstrap for scene: " + newScene.name);
 
                 await newBootstrap.InitializeAsync(cancelToken);
+
+                newBootstrap.Boot();
             }
             finally
             {
                 _isInSceneTransition = false;
             }
 
-            newBootstrap.Boot();
         }
     }
 }
