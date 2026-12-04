@@ -36,7 +36,7 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneTransitions
                 newBootstrap = LifetimeScope.Find<LifetimeScope>(newScene)?.Container?.Resolve<ISceneBootstrap>()
                     ?? throw new InvalidOperationException("not found life time scope or scene bootstrap for scene: " + newScene.name);
 
-                await newBootstrap.InitializeAsync(cancelToken);
+                await newBootstrap.InitializeAsync(cancelToken, progress: progress);
 
                 newBootstrap.Boot();
             }

@@ -1,5 +1,6 @@
 ﻿using _Project.Develop.Runtime.App.Gameplay;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
+using _Project.Develop.Runtime.Infrastructure.Progress;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using Cysharp.Threading.Tasks;
@@ -13,11 +14,13 @@ namespace _Project.Develop.Runtime.App.Navigation
         private SceneTransitionService _sceneTransitionService;
         private ConfigProvider _config;
         private GameNavtigationConfig _navConfig;
+        private ILabelableProgress<float> _progress;
 
-        public GameNavigator(SceneTransitionService sceneTransitionService, ConfigProvider config)
+        public GameNavigator(SceneTransitionService sceneTransitionService, ConfigProvider config, ILabelableProgress<float> progress)
         {
             _sceneTransitionService = sceneTransitionService;
             _config = config;
+            _progress = progress;
         }
 
         private GameNavtigationConfig NavConfig
@@ -34,12 +37,12 @@ namespace _Project.Develop.Runtime.App.Navigation
 
         private void ChangeScene(string name)
         {
-            _sceneTransitionService.ChangeMainSceneAsync(name, Application.exitCancellationToken).Forget();
+            _sceneTransitionService.ChangeMainSceneAsync(name, Application.exitCancellationToken, progress: _progress).Forget();
         }
 
         private void ChangeScene<T>(string name, T extraArgs) where T : ISceneArgs
         {
-            _sceneTransitionService.ChangeMainSceneAsync(name, Application.exitCancellationToken, e => e.RegisterInstance(extraArgs)).Forget();
+            _sceneTransitionService.ChangeMainSceneAsync(name, Application.exitCancellationToken, e => e.RegisterInstance(extraArgs), progress: _progress).Forget();
         }
     }
 }

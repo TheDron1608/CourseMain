@@ -1,5 +1,6 @@
 ﻿using _Project.Develop.Runtime.App.Navigation;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
+using _Project.Develop.Runtime.Infrastructure.Progress;
 using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
@@ -14,11 +15,13 @@ namespace _Project.Develop.Runtime.App.Bootstrap
 
         private GameNavigator _navigator;
         private ConfigProvider _config;
+        private ILabelableProgress<float> _progress;
 
-        public AppBootstrap(GameNavigator navigator, ConfigProvider config)
+        public AppBootstrap(GameNavigator navigator, ConfigProvider config, ILabelableProgress<float> progress)
         {
             _navigator = navigator;
             _config = config;
+            _progress = progress;
         }
 
         public async UniTask StartAsync(CancellationToken cancellation = default)
@@ -26,7 +29,7 @@ namespace _Project.Develop.Runtime.App.Bootstrap
             SetupApp();
             try
             {
-                await _config.LoadAsync(cancellation);
+                await _config.LoadAsync(cancellation, _progress);
             }
             catch (OperationCanceledException)
             {

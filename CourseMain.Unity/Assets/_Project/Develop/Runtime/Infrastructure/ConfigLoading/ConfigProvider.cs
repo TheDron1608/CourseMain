@@ -1,3 +1,4 @@
+using _Project.Develop.Runtime.Infrastructure.Progress;
 using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
@@ -18,11 +19,12 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigLoading
 
         public async UniTask LoadAsync(CancellationToken cancelToken, IProgress<float> progress = null)
         {
+            ILabelableProgress<float> labelableProgress = progress as ILabelableProgress<float>;
             _configs.Clear();
 
             for (int i = 0; i < _loaders.Count(); i++)
             {
-                await _loaders.ElementAt(i).LoadAsync(AddConfig, cancelToken);
+                await _loaders.ElementAt(i).LoadAsync(AddConfig, cancelToken, progress);
                 progress?.Report((float)i / _loaders.Count());
                 cancelToken.ThrowIfCancellationRequested();
             }

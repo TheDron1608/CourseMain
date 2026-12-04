@@ -1,4 +1,5 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using _Project.Develop.Runtime.Infrastructure.Progress;
+using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
 using UnityEngine;
@@ -10,6 +11,8 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
 {
     public sealed class BuiltInSceneLoading : ISceneLoading, IDisposable
     {
+        const string PROGRESS_LABEL = "Loading scene";
+
         private IDisposable _extraArgs = null;
 
         public void Dispose()
@@ -19,6 +22,8 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneManagement
 
         public async UniTask<Scene> LoadAsync(string sceneName, CancellationToken cancelToken, Action<IContainerBuilder> extraArgs = null, IProgress<float> progress = null)
         {
+            if (progress is ILabelableProgress<float> labelableProgress) labelableProgress.SetLabel($"{PROGRESS_LABEL} {sceneName}"); 
+
             if (extraArgs == null)
             {
                 await SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive)
