@@ -11,12 +11,12 @@ namespace _Project.Develop.Runtime.Infrastructure.DataManagement.Serialization
             _settings = settings;
         }
 
-        public T Deserialize<T>(string data) where T : ISaveData<T>
+        public T Deserialize<T>(string data)
         {
             return JsonConvert.DeserializeObject<T>(data, _settings);
         }
 
-        public string Serialize<T>(T data) where T : ISaveData<T>
+        public string Serialize<T>(T data)
         {
             return JsonConvert.SerializeObject(data, _settings);
         }

@@ -4,11 +4,10 @@ using _Project.Develop.Runtime.Infrastructure.DataManagement;
 
 namespace _Project.Develop.Runtime.App.Meta.SaveData
 {
-    public struct PlayerData : ISaveData
+    [SavableData("PlayerData")]
+    public struct PlayerData
     {
         public WalletData Wallet;
         public ProgressData Progress;
-
-        public string GetSaveKey() => "PlayerData";
     }
 }
