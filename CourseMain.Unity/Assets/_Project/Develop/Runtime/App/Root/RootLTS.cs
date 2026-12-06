@@ -3,10 +3,13 @@ using _Project.Develop.Runtime.App.Meta.Progress;
 using _Project.Develop.Runtime.App.Navigation;
 using _Project.Develop.Runtime.Infrastructure.ApplicationStatus;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
+using _Project.Develop.Runtime.Infrastructure.DataManagement.Repository;
+using _Project.Develop.Runtime.Infrastructure.DataManagement.Serialization;
 using _Project.Develop.Runtime.Infrastructure.Progress;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.Progress;
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using VContainer;
 using VContainer.Unity;
@@ -27,6 +30,14 @@ namespace _Project.Develop.Runtime.App.Root
                 });
             builder.Register<SceneService>(Lifetime.Singleton);
             builder.Register<SceneTransitionService>(Lifetime.Singleton);
+
+            //data management
+            builder.Register<ISerializer, JSONSerializer>(Lifetime.Singleton)
+                .WithParameter(new JsonSerializerSettings() 
+                {
+                    Formatting = Formatting.Indented,
+                });
+            builder.Register<IDataRepository, JSONDataRepository>(Lifetime.Singleton);
 
             //meta
             builder.Register<WalletManager>(Lifetime.Singleton);
