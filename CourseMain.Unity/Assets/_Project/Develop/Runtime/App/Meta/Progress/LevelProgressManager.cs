@@ -20,9 +20,9 @@ namespace _Project.Develop.Runtime.App.Meta.Progress
             CurrentLevel = obj?.Progress.Level ?? DEFAULT_LEVEL;
         }
 
-        public void WriteTo(PlayerData? obj)
+        public void WriteTo(PlayerData obj)
         {
-            throw new System.NotImplementedException();
+            obj.Progress.Level = CurrentLevel;
         }
     }
 }

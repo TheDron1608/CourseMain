@@ -20,32 +20,27 @@ namespace _Project.Develop.Runtime.Infrastructure.DataManagement
             _repository = repository;
         }
 
-        public async UniTask SaveAsync<T>(T data)
+        public async UniTask SaveAsync<T>(T data, IProgress<float> progress = null)
         {
             if (data == null) throw new ArgumentNullException("data can not be null");
 
             string key = data.GetType().GetCustomAttribute<SavableDataAttribute>()?.Key ?? throw new InvalidOperationException("not found SavableDataAttribute attribute for object of type " + data.GetType());
             string serializedData = _serializer.Serialize(data);
 
-            await _repository.WriteAsync(key, serializedData);
+            await _repository.WriteAsync(key, serializedData, progress);
         }
 
-        public async UniTask<(bool isLoaded, T result)> LoadAsync<T>(CancellationToken cancelToken)
+        public async UniTask<(bool isLoaded, T result)> LoadAsync<T>(CancellationToken cancelToken, IProgress<float> progress = null)
         {
             string key = typeof(T).GetCustomAttribute<SavableDataAttribute>()?.Key ?? throw new InvalidOperationException("not found SavableDataAttribute attribute for object of type " + typeof(T));
 
             try
             {
-                string serializedData = await _repository.ReadAsync(key, cancelToken);
+                string serializedData = await _repository.ReadAsync(key, cancelToken, progress);
                 return (true, _serializer.Deserialize<T>(serializedData));
             }
             catch (TaskCanceledException)
             {
-                return (false, default(T));
-            }
-            catch (Exception e)
-            {
-                Debug.LogError("data corrupted: " + e.Message);
                 return (false, default(T));
             }
         }

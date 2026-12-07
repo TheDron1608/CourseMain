@@ -29,7 +29,7 @@ namespace _Project.Develop.Runtime.App.Meta.Economy
             _wallet = obj ?? new();
         }
 
-        public void WriteTo(WalletData? obj)
+        public void WriteTo(WalletData obj)
         {
             obj = _wallet;
         }

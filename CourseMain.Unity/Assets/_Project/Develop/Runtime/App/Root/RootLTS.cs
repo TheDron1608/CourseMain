@@ -1,5 +1,6 @@
 ﻿using _Project.Develop.Runtime.App.Meta.Economy;
 using _Project.Develop.Runtime.App.Meta.Progress;
+using _Project.Develop.Runtime.App.Meta.SaveData;
 using _Project.Develop.Runtime.App.Navigation;
 using _Project.Develop.Runtime.Infrastructure.ApplicationStatus;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
@@ -42,8 +43,7 @@ namespace _Project.Develop.Runtime.App.Root
             builder.Register<IDataRepository, JSONDataRepository>(Lifetime.Singleton);
             builder.Register<SaveManager>(Lifetime.Singleton);
             //savable data management
-            builder.Register<DataProvider<WalletData>>(Lifetime.Singleton);
-            builder.Register<DataProvider<ProgressData>>(Lifetime.Singleton);
+            builder.Register<DataProvider<PlayerData>>(Lifetime.Singleton);
 
             //meta
             builder.Register<WalletManager>(Lifetime.Singleton).AsImplementedInterfaces().AsSelf();

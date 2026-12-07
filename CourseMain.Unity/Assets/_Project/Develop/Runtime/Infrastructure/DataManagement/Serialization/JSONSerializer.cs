@@ -13,11 +13,13 @@ namespace _Project.Develop.Runtime.Infrastructure.DataManagement.Serialization
 
         public T Deserialize<T>(string data)
         {
+            if (data == null) return default;
             return JsonConvert.DeserializeObject<T>(data, _settings);
         }
 
         public string Serialize<T>(T data)
         {
+            if (data == null) return default;
             return JsonConvert.SerializeObject(data, _settings);
         }
     }

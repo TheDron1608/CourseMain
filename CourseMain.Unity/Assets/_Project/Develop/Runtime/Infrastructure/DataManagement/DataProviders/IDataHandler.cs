@@ -3,6 +3,6 @@
     public interface IDataHandler<T> where T : struct
     {
         public void ReadFrom(T? obj);
-        public void WriteTo(T? obj);
+        public void WriteTo(T obj);
     }
 }
