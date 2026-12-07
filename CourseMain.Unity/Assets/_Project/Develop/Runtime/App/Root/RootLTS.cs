@@ -9,6 +9,7 @@ using _Project.Develop.Runtime.Infrastructure.DataManagement.Serialization;
 using _Project.Develop.Runtime.Infrastructure.Progress;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
+using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.DataManagement.DataProviders;
 using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.Progress;
 using Newtonsoft.Json;
 using System.Collections.Generic;
@@ -40,10 +41,13 @@ namespace _Project.Develop.Runtime.App.Root
                 });
             builder.Register<IDataRepository, JSONDataRepository>(Lifetime.Singleton);
             builder.Register<SaveManager>(Lifetime.Singleton);
+            //savable data management
+            builder.Register<DataProvider<WalletData>>(Lifetime.Singleton);
+            builder.Register<DataProvider<ProgressData>>(Lifetime.Singleton);
 
             //meta
-            builder.Register<WalletManager>(Lifetime.Singleton);
-            builder.Register<LevelProgressManager>(Lifetime.Singleton);
+            builder.Register<WalletManager>(Lifetime.Singleton).AsImplementedInterfaces().AsSelf();
+            builder.Register<LevelProgressManager>(Lifetime.Singleton).AsImplementedInterfaces().AsSelf();
 
             //application status
             builder.RegisterComponentOnNewGameObject<ApplicationStatusNotifier>(Lifetime.Singleton)
