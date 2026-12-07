@@ -40,13 +40,13 @@ namespace _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure
 
         public async UniTask SaveAsync(IProgress<float> progress = null)
         {
-            if (progress is ILabelableProgress<float> labelableProgress) labelableProgress.SetLabel($"{LOADING_TITLE} {typeof(TData).Name}");
+            if (progress is ILabelableProgress<float> labelableProgress) labelableProgress.SetLabel($"{SAVING_TITLE} {typeof(TData).Name}");
 
             TData saveData = _data ?? new();
             
             foreach (var handler in _handlers)
             {
-                handler.WriteTo(saveData);
+                handler.WriteTo(ref saveData);
             }
 
             await _saveManager.SaveAsync(saveData, progress);

@@ -1,6 +1,7 @@
 ﻿using _Project.Develop.Runtime.Infrastructure.DataManagement.Repository;
 using _Project.Develop.Runtime.Infrastructure.DataManagement.Serialization;
 using Cysharp.Threading.Tasks;
+using Newtonsoft.Json;
 using System;
 using System.Reflection;
 using System.Threading;
@@ -37,7 +38,26 @@ namespace _Project.Develop.Runtime.Infrastructure.DataManagement
             try
             {
                 string serializedData = await _repository.ReadAsync(key, cancelToken, progress);
-                return (true, _serializer.Deserialize<T>(serializedData));
+                try
+                {
+                    return (true, _serializer.Deserialize<T>(serializedData));
+                }
+                catch (JsonReaderException)
+                {
+                    Debug.LogWarning("save file corrupted, trying to load backup file");
+
+                    string serializedBackupData = await _repository.ReadBackupAsync(key, cancelToken, progress);
+
+                    try
+                    {
+                        return (true, _serializer.Deserialize<T>(serializedBackupData));
+                    }
+                    catch (JsonReaderException)
+                    {
+                        Debug.LogError("save file and backup file are corrupted");
+                        return (false, default(T));
+                    }
+                }
             }
             catch (TaskCanceledException)
             {

@@ -1,8 +1,10 @@
-﻿using _Project.Develop.Runtime.Infrastructure.DataManagement.DataProviders;
+﻿using _Project.Develop.Runtime.App.Meta.SaveData;
+using _Project.Develop.Runtime.Infrastructure.DataManagement.DataProviders;
+using UnityEngine;
 
 namespace _Project.Develop.Runtime.App.Meta.Economy
 {
-    public sealed class WalletManager : IDataHandler<WalletData>
+    public sealed class WalletManager : IDataHandler<PlayerData>
     {
         private WalletData _wallet;
 
@@ -13,25 +15,47 @@ namespace _Project.Develop.Runtime.App.Meta.Economy
 
         public void AddMoney(CurrencyId currency, int amount)
         {
-            _wallet.Ballance[currency] += amount;
+            if (_wallet.Ballance.ContainsKey(currency))
+            {
+                _wallet.Ballance[currency] += amount;
+            }
+            else
+            {
+                _wallet.Ballance[currency] = amount;
+            }
         }
 
         public bool TrySpendMoney(CurrencyId currency, int price)
         {
-            if (_wallet.Ballance[currency] < price) return false;
+            if (_wallet.Ballance.TryGetValue(currency, out int currencyAmount) && currencyAmount < price) return false;
 
             _wallet.Ballance[currency] -= price;
             return true;
         }
 
-        public void ReadFrom(WalletData? obj)
+        public void ReadFrom(PlayerData? obj)
         {
-            _wallet = obj ?? new();
+            _wallet = obj?.Wallet ?? new();
+
+            ValidateWalletBallance(ref _wallet);
         }
 
-        public void WriteTo(WalletData obj)
+        private void ValidateWalletBallance(ref WalletData wallet)
         {
-            obj = _wallet;
+            if (wallet.Ballance == null) wallet.Ballance = new();
+
+            foreach (CurrencyId enumVal in typeof(CurrencyId).GetEnumValues())
+            {
+                if (!wallet.Ballance.ContainsKey(enumVal) || wallet.Ballance[enumVal] < 0)
+                {
+                    wallet.Ballance[enumVal] = 0;
+                }
+            }
+        }
+
+        public void WriteTo(ref PlayerData obj)
+        {
+            obj.Wallet = _wallet;
         }
     }
 }

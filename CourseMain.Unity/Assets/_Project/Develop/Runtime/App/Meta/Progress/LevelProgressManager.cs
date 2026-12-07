@@ -20,7 +20,7 @@ namespace _Project.Develop.Runtime.App.Meta.Progress
             CurrentLevel = obj?.Progress.Level ?? DEFAULT_LEVEL;
         }
 
-        public void WriteTo(PlayerData obj)
+        public void WriteTo(ref PlayerData obj)
         {
             obj.Progress.Level = CurrentLevel;
         }
