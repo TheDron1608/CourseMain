@@ -12,8 +12,10 @@ using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.DataManagement.DataProviders;
 using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.Progress;
+using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.UIManagement;
 using Newtonsoft.Json;
 using System.Collections.Generic;
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -21,6 +23,8 @@ namespace _Project.Develop.Runtime.App.Root
 {
     public class RootLTS : LifetimeScope
     {
+        [SerializeField] private UIRoot _uiRoot;
+
         protected override void Configure(IContainerBuilder builder)
         {
             //scene management
@@ -56,6 +60,9 @@ namespace _Project.Develop.Runtime.App.Root
 
             //logging
             builder.Register<ILabelableProgress<float>, LogProgress>(Lifetime.Transient);
+
+            //UI
+            builder.RegisterComponentInNewPrefab(_uiRoot, Lifetime.Singleton);
         }
     }
 }
