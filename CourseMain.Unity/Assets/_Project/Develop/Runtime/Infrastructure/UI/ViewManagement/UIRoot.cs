@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.UIManagement
+namespace _Project.Develop.Runtime.Infrastructure.UI.ViewManagement
 {
     public sealed class UIRoot : MonoBehaviour
     {

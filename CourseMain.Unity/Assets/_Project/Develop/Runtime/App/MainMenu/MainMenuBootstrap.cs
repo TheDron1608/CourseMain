@@ -1,4 +1,4 @@
-﻿using _Project.Develop.Runtime.Infrastructure.Progress;
+﻿using _Project.Develop.Runtime.App.UI.MainMenu;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using Cysharp.Threading.Tasks;
 using System;
@@ -8,22 +8,21 @@ namespace Assets._Project.Develop.Runtime.App.MainMenu
 {
     public class MainMenuBootstrap : ISceneBootstrap
     {
-        const string INITIALIZE_LABEL = "Initializing main menu";
+        private MainMenuCoordinator _mainCoordinator;
+
+        public MainMenuBootstrap(MainMenuCoordinator mainCoordinator)
+        {
+            _mainCoordinator = mainCoordinator;
+        }
 
         public void Boot()
         {
-
+            _mainCoordinator.StartMainMenu();
         }
 
         public async UniTask InitializeAsync(CancellationToken cancelToken, IProgress<float> progress = null)
         {
-            if (progress is ILabelableProgress<float> labelableProgress) labelableProgress.SetLabel(INITIALIZE_LABEL);
-
-            for (float i = 0; i <= 5; i += 1)
-            {
-                await UniTask.Delay(TimeSpan.FromSeconds(1));
-                progress?.Report(i / 5);
-            }
+            await _mainCoordinator.InitializeAllAsync(cancelToken, progress);
         }
     }
 }

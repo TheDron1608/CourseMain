@@ -12,12 +12,14 @@ using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.DataManagement.DataProviders;
 using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.Progress;
-using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.UIManagement;
+using _Project.Develop.Runtime.Infrastructure.UI.ViewManagement;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
+using _Project.Develop.Runtime.Infrastructure.UI.Presenters;
+using _Project.Develop.Runtime.Infrastructure.ResourceLoading;
 
 namespace _Project.Develop.Runtime.App.Root
 {
@@ -46,6 +48,7 @@ namespace _Project.Develop.Runtime.App.Root
                 });
             builder.Register<IDataRepository, JSONDataRepository>(Lifetime.Singleton);
             builder.Register<SaveManager>(Lifetime.Singleton);
+            builder.Register<IResourceLoader, ResourcesLoader>(Lifetime.Singleton);
             //savable data management
             builder.Register<DataProvider<PlayerData>>(Lifetime.Singleton);
 
@@ -62,7 +65,9 @@ namespace _Project.Develop.Runtime.App.Root
             builder.Register<ILabelableProgress<float>, LogProgress>(Lifetime.Transient);
 
             //UI
-            builder.RegisterComponentInNewPrefab(_uiRoot, Lifetime.Singleton);
+            builder.RegisterComponentInNewPrefab(_uiRoot, Lifetime.Scoped);
+            builder.Register<IViewFactory, ViewFactory>(Lifetime.Scoped);
+            builder.Register<IPresenterFactory, PresenterFactory>(Lifetime.Scoped);
         }
     }
 }

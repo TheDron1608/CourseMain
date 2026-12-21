@@ -14,7 +14,7 @@ namespace _Project.Develop.Runtime.Infrastructure.ResourceLoading
                 ?? throw new InvalidOperationException("not found resource for key: " + key);
         }
 
-        public async UniTask ReleaseResourceAsync<T>(string key) where T : class
+        public void ReleaseResource<T>(string key) where T : class
         {
             
         }
