@@ -1,5 +1,6 @@
 ﻿using _Project.Develop.Runtime.App.Meta.SaveData;
 using _Project.Develop.Runtime.Infrastructure.DataManagement.DataProviders;
+using _Project.Develop.Runtime.Infrastructure.Utils.ReactiveProps;
 using Unity.Mathematics;
 
 namespace _Project.Develop.Runtime.App.Meta.Progress
@@ -8,21 +9,22 @@ namespace _Project.Develop.Runtime.App.Meta.Progress
     {
         const int DEFAULT_LEVEL = 1;
 
-        public int CurrentLevel { get; private set; } = DEFAULT_LEVEL;
+        private ReactiveProp<int> _currentLevel = new(DEFAULT_LEVEL);
+        public IReadOnlyReactiveProp<int> CurrentLevel => _currentLevel;
 
         public void FinishLevel(int level)
         {
-            CurrentLevel = math.max(level + 1, CurrentLevel);
+            _currentLevel.Value = math.max(level + 1, CurrentLevel.Value);
         }
 
         public void ReadFrom(PlayerData? obj)
         {
-            CurrentLevel = obj?.Progress.Level ?? DEFAULT_LEVEL;
+            _currentLevel.Value = obj?.Progress.Level ?? DEFAULT_LEVEL;
         }
 
         public void WriteTo(ref PlayerData obj)
         {
-            obj.Progress.Level = CurrentLevel;
+            obj.Progress.Level = _currentLevel.Value;
         }
     }
 }

@@ -38,7 +38,7 @@ namespace _Project.Develop.Runtime.App.UI.MainMenu
         private void StartButton_OnClick()
         {
             View.SetInteractable(false);
-            _navigator.LoadGameplay(new(_levelProgress.CurrentLevel));
+            _navigator.LoadGameplay(new(_levelProgress.CurrentLevel.Value));
         }
     }
 }
