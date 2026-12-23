@@ -21,11 +21,6 @@ namespace Assets._Project.Develop.Runtime.App.MainMenu
         {
             if (Keyboard.current == null) return;
 
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
-            {
-                _navigator.LoadGameplay(new(1));
-            }
-
             if (Keyboard.current.digit0Key.wasPressedThisFrame)
             {
                 _wallet.AddMoney(CurrencyId.GOLD, 50);

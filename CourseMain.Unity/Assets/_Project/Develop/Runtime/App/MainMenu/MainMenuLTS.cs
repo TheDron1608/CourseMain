@@ -21,6 +21,9 @@ namespace _Project.Develop.Runtime.App.MainMenu
             builder.Register<MainMenuPresenter>(Lifetime.Transient);
             builder.Register<WalletPresenter>(Lifetime.Transient);
             builder.Register<CurrencyPresenter>(Lifetime.Transient);
+
+            //debug
+            builder.RegisterEntryPoint<MainMenuDebugInput>(Lifetime.Singleton);
         }
     }
 }
