@@ -19,5 +19,13 @@ namespace _Project.Develop.Runtime.Infrastructure.UI.Presenters
 
             return presenter;
         }
+
+        public TPresenter Create<TView, TPresenter, TParam>(TView view, TParam @params) where TView : class, IView where TPresenter : AbstractPresenter<TView, TParam>
+        {
+            TPresenter presenter = _resolver.Resolve<TPresenter>();
+            presenter.InitView(view, @params);
+
+            return presenter;
+        }
     }
 }

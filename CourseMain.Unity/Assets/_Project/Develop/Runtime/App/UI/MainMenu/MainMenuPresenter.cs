@@ -1,5 +1,7 @@
-﻿using _Project.Develop.Runtime.App.Meta.Progress;
+﻿using _Project.Develop.Runtime.App.Meta.Economy;
+using _Project.Develop.Runtime.App.Meta.Progress;
 using _Project.Develop.Runtime.App.Navigation;
+using _Project.Develop.Runtime.App.UI.MetaUI;
 using _Project.Develop.Runtime.Infrastructure.UI.Presenters;
 using _Project.Develop.Runtime.Infrastructure.UI.ViewManagement;
 using Cysharp.Threading.Tasks;
@@ -11,11 +13,18 @@ namespace _Project.Develop.Runtime.App.UI.MainMenu
     {
         private GameNavigator _navigator;
         private LevelProgressManager _levelProgress;
+        private IPresenterFactory _presenterFactory;
 
-        public MainMenuPresenter(IViewFactory factory, GameNavigator naviagor, LevelProgressManager levelProgress) : base(factory)
+        public MainMenuPresenter(IViewFactory factory, GameNavigator naviagor, LevelProgressManager levelProgress, IPresenterFactory presenterFactory) : base(factory)
         {
             _navigator = naviagor;
             _levelProgress = levelProgress;
+            _presenterFactory = presenterFactory;
+        }
+
+        protected override void OnInitialize()
+        {
+            AddChildPresenter(_presenterFactory.Create<WalletView, WalletPresenter>(View.Wallet));
         }
 
         protected override UniTask InitializeInternalAsync(CancellationToken cancelToken)
