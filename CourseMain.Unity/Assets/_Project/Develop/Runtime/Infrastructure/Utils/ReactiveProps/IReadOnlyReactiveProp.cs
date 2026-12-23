@@ -6,5 +6,6 @@ namespace _Project.Develop.Runtime.Infrastructure.Utils.ReactiveProps
     {
         public T Value { get; }
         public IDisposable SubscribeToValueChange(Action<T> onValueChanged);
+        public IDisposable SubscribeToValueChange(Action<T> onValueChanged, Action<T> onValueInitialized);
     }
 }

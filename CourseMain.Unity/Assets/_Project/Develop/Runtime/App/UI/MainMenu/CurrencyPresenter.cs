@@ -19,7 +19,11 @@ namespace _Project.Develop.Runtime.App.UI.MainMenu
 
         protected override void OnViewInitialized(CurrencyView view)
         {
-            _ballanceChangeSubscription = _wallet.GetBallance(Params).SubscribeToValueChange(e => view.Label = e.ToString("0"));
+            _ballanceChangeSubscription = _wallet.GetBallance(Params).SubscribeToValueChange(
+                e => view.AmountCounterView.SetValueAnimated(e), 
+                e => view.AmountCounterView.SetValueInstantly(e)
+                );
+
         }
 
         protected override void DisposeInternal()

@@ -36,6 +36,13 @@ namespace _Project.Develop.Runtime.Infrastructure.Utils.ReactiveProps
             return new ValueChangedSubscription(onValueChanged, this);
         }
 
+        public IDisposable SubscribeToValueChange(Action<T> onValueChanged, Action<T> onValueInitialized)
+        {
+            _onValueChangedActions += onValueChanged;
+            onValueInitialized(_value);
+            return new ValueChangedSubscription(onValueChanged, this);
+        }
+
         private class ValueChangedSubscription : IDisposable
         {
             private Action<T> _action;
