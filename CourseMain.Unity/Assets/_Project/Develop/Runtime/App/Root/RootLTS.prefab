@@ -49,3 +49,5 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects: []
   _uiRoot: {fileID: 1933955051696508293, guid: 50f7fc3c498c3674491c817c8930a740, type: 3}
+  _globalUIRoot: {fileID: 1840388551725634557, guid: 3550a6fadfd585640b1392e2a96ecb14, type: 3}
+  _uiInput: {fileID: 21191931161307143, guid: 2e09b3e0dd438344190e517edc2afb8f, type: 3}

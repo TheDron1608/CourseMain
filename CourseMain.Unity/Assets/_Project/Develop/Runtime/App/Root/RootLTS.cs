@@ -20,12 +20,16 @@ using VContainer;
 using VContainer.Unity;
 using _Project.Develop.Runtime.Infrastructure.UI.Presenters;
 using _Project.Develop.Runtime.Infrastructure.ResourceLoading;
+using _Project.Develop.Runtime.App.UI.Global;
+using UnityEngine.InputSystem.UI;
 
 namespace _Project.Develop.Runtime.App.Root
 {
     public class RootLTS : LifetimeScope
     {
         [SerializeField] private UIRoot _uiRoot;
+        [SerializeField] private GlobalUIRoot _globalUIRoot;
+        [SerializeField] private InputSystemUIInputModule _uiInput;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -68,6 +72,10 @@ namespace _Project.Develop.Runtime.App.Root
             builder.RegisterComponentInNewPrefab(_uiRoot, Lifetime.Scoped);
             builder.Register<IViewFactory, ViewFactory>(Lifetime.Scoped);
             builder.Register<IPresenterFactory, PresenterFactory>(Lifetime.Scoped);
+            //global UI
+            builder.RegisterComponentInNewPrefab(_globalUIRoot, Lifetime.Singleton).DontDestroyOnLoad();
+            builder.Register<GlobalCoordinator>(Lifetime.Singleton);
+            builder.RegisterComponentInNewPrefab(_uiInput, Lifetime.Singleton).DontDestroyOnLoad();
         }
     }
 }
