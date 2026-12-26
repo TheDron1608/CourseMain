@@ -89,8 +89,7 @@ namespace _Project.Develop.Runtime.Infrastructure.UI.Presenters
                 for (int i = 0; i < _childPresenters.Count; i++) tasks[i] = _childPresenters[i].ShowAsync(cancelToken);
                 await UniTask.WhenAll(tasks);
 
-
-                _initialized = true;
+                _isShown = true;
             }
             finally
             {
@@ -114,8 +113,7 @@ namespace _Project.Develop.Runtime.Infrastructure.UI.Presenters
                 for (int i = 0; i < _childPresenters.Count; i++) tasks[i] = _childPresenters[i].HideAsync(cancelToken);
                 await UniTask.WhenAll(tasks);
 
-
-                _initialized = true;
+                _isShown = false;
             }
             finally
             {

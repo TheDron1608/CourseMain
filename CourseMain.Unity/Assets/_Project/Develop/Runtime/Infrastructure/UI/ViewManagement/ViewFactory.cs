@@ -40,7 +40,7 @@ namespace _Project.Develop.Runtime.Infrastructure.UI.ViewManagement
         {
             if (_createdUIs.TryGetValue(element, out string key))
             {
-                if (element is MonoBehaviour monoBehElement && !monoBehElement.gameObject.IsDestroying())
+                if (element is MonoBehaviour monoBehElement && monoBehElement != null)
                 {
                     GameObject.Destroy(monoBehElement.gameObject);
                 }

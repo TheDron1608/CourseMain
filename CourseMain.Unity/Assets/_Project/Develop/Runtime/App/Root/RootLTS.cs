@@ -2,26 +2,25 @@
 using _Project.Develop.Runtime.App.Meta.Progress;
 using _Project.Develop.Runtime.App.Meta.SaveData;
 using _Project.Develop.Runtime.App.Navigation;
+using _Project.Develop.Runtime.App.UI.ScreenLoading;
 using _Project.Develop.Runtime.Infrastructure.ApplicationStatus;
 using _Project.Develop.Runtime.Infrastructure.ConfigLoading;
 using _Project.Develop.Runtime.Infrastructure.DataManagement;
 using _Project.Develop.Runtime.Infrastructure.DataManagement.Repository;
 using _Project.Develop.Runtime.Infrastructure.DataManagement.Serialization;
 using _Project.Develop.Runtime.Infrastructure.Progress;
+using _Project.Develop.Runtime.Infrastructure.ResourceLoading;
 using _Project.Develop.Runtime.Infrastructure.SceneManagement;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
-using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.DataManagement.DataProviders;
-using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.Progress;
+using _Project.Develop.Runtime.Infrastructure.UI.Presenters;
 using _Project.Develop.Runtime.Infrastructure.UI.ViewManagement;
+using _Project.Infrastructure.Assets._Project.Develop.Runtime.Infrastructure.DataManagement.DataProviders;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem.UI;
 using VContainer;
 using VContainer.Unity;
-using _Project.Develop.Runtime.Infrastructure.UI.Presenters;
-using _Project.Develop.Runtime.Infrastructure.ResourceLoading;
-using _Project.Develop.Runtime.App.UI.Global;
-using UnityEngine.InputSystem.UI;
 
 namespace _Project.Develop.Runtime.App.Root
 {
@@ -46,7 +45,7 @@ namespace _Project.Develop.Runtime.App.Root
 
             //data management
             builder.Register<ISerializer, JSONSerializer>(Lifetime.Singleton)
-                .WithParameter(new JsonSerializerSettings() 
+                .WithParameter(new JsonSerializerSettings()
                 {
                     Formatting = Formatting.Indented,
                 });
@@ -65,17 +64,17 @@ namespace _Project.Develop.Runtime.App.Root
                 .DontDestroyOnLoad()
                 .As<IApplicationStatusNotifier>();
 
-            //logging
-            builder.Register<ILabelableProgress<float>, LogProgress>(Lifetime.Transient);
-
             //UI
             builder.RegisterComponentInNewPrefab(_uiRoot, Lifetime.Scoped);
             builder.Register<IViewFactory, ViewFactory>(Lifetime.Scoped);
             builder.Register<IPresenterFactory, PresenterFactory>(Lifetime.Scoped);
             //global UI
             builder.RegisterComponentInNewPrefab(_globalUIRoot, Lifetime.Singleton).DontDestroyOnLoad();
-            builder.Register<GlobalCoordinator>(Lifetime.Singleton);
             builder.RegisterComponentInNewPrefab(_uiInput, Lifetime.Singleton).DontDestroyOnLoad();
+            builder.RegisterBuildCallback(e => e.Resolve<InputSystemUIInputModule>());
+            //loading UI
+            builder.Register<LoadingScreenPresenter>(Lifetime.Singleton);
+            builder.Register<LoadingScreenCoordinator>(Lifetime.Singleton).As<ISceneLoadingCoordinator>().AsSelf();
         }
     }
 }

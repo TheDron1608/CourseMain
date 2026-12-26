@@ -3,6 +3,7 @@ using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
+using UnityEngine;
 
 namespace _Project.Develop.Runtime.App.Gameplay
 {
@@ -22,7 +23,7 @@ namespace _Project.Develop.Runtime.App.Gameplay
             for (float i = 0; i <= 3; i += 1)
             {
                 await UniTask.Delay(TimeSpan.FromSeconds(1));
-                progress?.Report(i / 3);
+                progress?.Report(i / 3f);
             }
         }
     }
