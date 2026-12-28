@@ -50,8 +50,8 @@ namespace _Project.Develop.Runtime.Infrastructure.SceneTransitions
             }
             finally
             {
-                await _loadingCoordinator.HideLoadingScreenAsync(cancelToken);
                 _isInSceneTransition = false;
+                await _loadingCoordinator.HideLoadingScreenAsync(cancelToken);
             }
 
         }

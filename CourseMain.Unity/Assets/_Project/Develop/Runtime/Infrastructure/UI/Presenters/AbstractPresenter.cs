@@ -82,8 +82,8 @@ namespace _Project.Develop.Runtime.Infrastructure.UI.Presenters
             {
                 using CancellationTokenSource linkedCancelToken = CancellationTokenSource.CreateLinkedTokenSource(cancelToken, DisposeCancelToken);
 
-                await ShowInternalAsync(linkedCancelToken.Token);
                 _view.Show();
+                await ShowInternalAsync(linkedCancelToken.Token);
 
                 UniTask[] tasks = new UniTask[_childPresenters.Count];
                 for (int i = 0; i < _childPresenters.Count; i++) tasks[i] = _childPresenters[i].ShowAsync(cancelToken);

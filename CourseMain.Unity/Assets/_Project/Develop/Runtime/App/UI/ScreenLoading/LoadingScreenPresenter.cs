@@ -1,9 +1,12 @@
 ﻿using _Project.Develop.Runtime.Infrastructure.Progress;
 using _Project.Develop.Runtime.Infrastructure.UI.Presenters;
 using _Project.Develop.Runtime.Infrastructure.UI.ViewManagement;
+using _Project.Develop.Runtime.Infrastructure.Utils.Tweens;
 using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
 
 namespace _Project.Develop.Runtime.App.UI.ScreenLoading
 {
@@ -12,6 +15,7 @@ namespace _Project.Develop.Runtime.App.UI.ScreenLoading
         const string LOADING_TITLE = "LOADING";
 
         private LoadingProgress _trackedProgress = null;
+        private UniTask _currentViewAnimation;
 
         public LoadingScreenPresenter(IViewFactory viewFactory) : base(viewFactory)
         {
@@ -22,27 +26,42 @@ namespace _Project.Develop.Runtime.App.UI.ScreenLoading
             _trackedProgress = trackedProgress;
         }
 
-        protected override UniTask ShowInternalAsync(CancellationToken cancelToken)
+        protected override async UniTask ShowInternalAsync(CancellationToken cancelToken)
         {
             if (_trackedProgress == null) throw new InvalidOperationException("trying to show loading screen with unassgnied tracked progress, call SetTrackedProgress() before every show");
 
             _trackedProgress.OnProgressChanged += UpdateLoadingvalue;
             UpdateLoadingvalue(_trackedProgress.CurrentProgress);
 
-            return UniTask.CompletedTask;
+            try
+            {
+                await View.CreateShowAnimation().ToUniTask(true, cancelToken);
+            }
+            catch (OperationCanceledException) { Debug.Log("show canceled"); }
         }
 
-        protected override UniTask HideInternalAsync(CancellationToken cancelToken)
+        protected override async UniTask HideInternalAsync(CancellationToken cancelToken)
         {
             _trackedProgress.OnProgressChanged -= UpdateLoadingvalue;
             _trackedProgress = null;
 
-            return UniTask.CompletedTask;
+            try
+            {
+                await View.CreateHideAnimation().ToUniTask(true, cancelToken);
+            }
+            catch (OperationCanceledException) { Debug.Log("hide canceled"); }
         }
 
         private void UpdateLoadingvalue(float value)
         {
-            View.Label = $"{LOADING_TITLE}\n{_trackedProgress.LoadingLabel}... {(_trackedProgress.CurrentProgress * 100f).ToString("0")}%";
+            if (_trackedProgress.LoadingLabel != default)
+            {
+                View.Label = $"{LOADING_TITLE}\n{_trackedProgress.LoadingLabel}... {(_trackedProgress.CurrentProgress * 100f).ToString("0")}%";
+            }
+            else
+            {
+                View.Label = LOADING_TITLE;
+            }
         }
     }
 }

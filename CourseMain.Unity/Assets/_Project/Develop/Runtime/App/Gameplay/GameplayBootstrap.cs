@@ -20,10 +20,10 @@ namespace _Project.Develop.Runtime.App.Gameplay
         {
             if (progress is ILabelableProgress<float> labelableProgress) labelableProgress.SetLabel(INITIALIZE_LABEL); 
 
-            for (float i = 0; i <= 3; i += 1)
+            for (float i = 0; i <= 3; i += Time.deltaTime)
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(1));
                 progress?.Report(i / 3f);
+                await UniTask.WaitForEndOfFrame();
             }
         }
     }
